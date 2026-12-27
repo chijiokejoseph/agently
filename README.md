@@ -60,6 +60,7 @@ these commands from the project root to install the template:
 
 ```bash
 git clone https://github.com/chijiokejoseph/agently.git
+rm -f agently/.agents/project-profile.md
 cp -r agently/.agents .
 cp -r agently/AGENTS.md .
 rm -rf agently
