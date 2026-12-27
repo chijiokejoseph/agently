@@ -53,6 +53,27 @@ agently/
 The lack of configured tooling in the template itself is intentional; add only
 what your project requires.
 
+## 📥 Installing into an Existing Project
+
+If your project does not already contain `.agents/rules` or `AGENTS.md`, run
+these commands from the project root to install the template:
+
+```bash
+git clone https://github.com/chijiokejoseph/agently.git
+cp -r agently/.agents .
+cp -r agently/AGENTS.md .
+rm -rf agently
+```
+
+> **⚠️ Warning:** These commands copy the template's `.agents` folder and
+> `AGENTS.md` into the current directory. This will overwrite or merge with
+> similarly named rules in `.agents` and overwrite an existing `AGENTS.md` if
+> they exist.
+
+If your project already has `.agents/rules` or an `AGENTS.md` file, do not run
+the commands above. Instead, copy and merge the files from `.agents` and
+`AGENTS.md` manually so you preserve your existing rules.
+
 ## 🤝 Contributing
 
 Read `AGENTS.md` before making changes, and follow the relevant rules in
