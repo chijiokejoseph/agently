@@ -20,6 +20,7 @@ agently/
 │   └── skills/
 │       └── hf-cli/
 ├── AGENTS.md
+├── LICENSE
 └── README.md
 ```
 
