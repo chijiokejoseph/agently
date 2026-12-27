@@ -46,6 +46,8 @@ Follow these rules for every task.
   scope.
 - Rules in `.agents/rules/` may include language- or file-specific sections.
   Check each section's `Applies to:` condition before applying it.
+- Before creating or updating a project README, apply
+  `.agents/rules/readme.md`.
 - Apply general rules to all edits, and apply a language-specific rule only when
   editing files or embedded content that match its stated scope.
 - When a rule requires a tool, select it in this order:
