@@ -105,6 +105,34 @@ If your project already has `.agents/rules` or an `AGENTS.md` file, do not run
 the commands above. Instead, copy and merge the files from `.agents` and
 `AGENTS.md` manually so you preserve your existing rules.
 
+## 🤖 Alternative: Agent-Assisted Installation
+
+If you prefer to let an AI agent handle the installation, run the agent from
+your project root and give it this prompt:
+
+```text
+Install the rules from https://github.com/chijiokejoseph/agently.git into the
+current project.
+
+1. Clone the repository into a temporary directory outside this project, then
+   inspect the current project's `.agents/` directory and `AGENTS.md`.
+2. Install the template's `.agents/rules/` files under `.agents/rules/` and
+   install `AGENTS.md` at the project root.
+3. Do not copy the template's `.agents/artifacts/` directory. Preserve any
+   existing `.agents/artifacts/` and `.agents/skills/` files in this project.
+4. If `.agents/rules/` or `AGENTS.md` already exists, merge the template files
+   with the existing content. Preserve project-specific rules and instructions,
+   and show me the proposed merges before modifying existing files.
+5. Follow the planning and approval rules in `AGENTS.md` while making changes.
+   Do not modify dependencies, make unrelated edits, or create commits unless
+   I ask.
+6. Remove the temporary clone after installation, then report which files were
+   created, updated, skipped, or left unresolved.
+```
+
+> **Note:** Review the agent's proposed changes before approving any merges to
+> existing rules or `AGENTS.md`.
+
 ## 🤝 Contributing
 
 Read `AGENTS.md` before making changes, and follow the relevant rules in
