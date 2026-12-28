@@ -10,10 +10,12 @@ Recognize any of these equivalent flags in a user prompt:
 - `/arc:repo-skills`
 - `/arc-repo-skills`
 - `/arc/repo-skills`
+- `/repo-skills`
 
 Treat the flag as an instruction to run this workflow, not as literal task
 text. When both repo-profile and repo-skills commands appear in the same prompt,
-run the repo-profile workflow first.
+run the repo-profile workflow first. When repo-skills and search-skills
+commands appear together, run this workflow first.
 
 ## Inputs and Eligibility
 

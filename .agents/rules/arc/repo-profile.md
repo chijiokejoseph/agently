@@ -10,9 +10,10 @@ Recognize any of these equivalent flags in a user prompt:
 - `/arc:repo-profile`
 - `/arc-repo-profile`
 - `/arc/repo-profile`
+- `/repo-profile`
 
 Treat the flag as an instruction to run this workflow, not as literal task
-text. When both repo-profile and repo-skills commands appear in the same prompt,
+text. When repo-profile and any skill ARC command appear in the same prompt,
 run this workflow first.
 
 ## Profile Fields

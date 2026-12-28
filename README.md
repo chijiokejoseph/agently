@@ -16,14 +16,13 @@ agently/
 │   ├── artifacts/
 │   │   ├── repo-profile.md
 │   │   └── repo-skills.md
-│   ├── rules/
-│   │   ├── arc/
-│   │   │   ├── repo-profile.md
-│   │   │   └── repo-skills.md
-│   │   ├── formatting.md
-│   │   └── readme.md
-│   └── skills/
-│       └── hf-cli/
+│   └── rules/
+│       ├── arc/
+│       │   ├── repo-profile.md
+│       │   ├── repo-skills.md
+│       │   └── search-skills.md
+│       ├── formatting.md
+│       └── readme.md
 ├── AGENTS.md
 ├── LICENSE
 └── README.md
@@ -33,10 +32,9 @@ agently/
 - `.agents/artifacts/repo-profile.md`: confirmed project structure, objective,
   stack, tooling, and verification conventions.
 - `.agents/artifacts/repo-skills.md`: record of skills installed through ARC
-  commands.
+  skill commands.
 - `.agents/rules/`: conditional formatting, README authoring, and ARC command
   rules.
-- `.agents/skills/`: optional agent skills, including the `hf-cli` skill.
 
 ## 🧰 Tech Stack
 
@@ -47,21 +45,25 @@ agently/
   `.agents/artifacts/repo-profile.md`.
 - **Agent guidance:** Markdown-based rules in `AGENTS.md` and
   `.agents/rules/`, including ARC command rules.
-- **Skills:** Agent Skills (`SKILL.md`), currently including `hf-cli`.
-  Successfully installed skills are recorded in
-  `.agents/artifacts/repo-skills.md`.
+- **Skills:** Optional Agent Skills (`SKILL.md`); successfully installed skills
+  are recorded in `.agents/artifacts/repo-skills.md`.
 
 ## ⚙️ Agent Run Commands (ARC)
 
 ARC means "Agent Run Command". These equivalent flags are recognized in user
 prompts:
 
-- `/arc:repo-profile` (aliases: `/arc-repo-profile`, `/arc/repo-profile`):
-  re-inspect the repository and update `.agents/artifacts/repo-profile.md` only
-  after explicit confirmation.
-- `/arc:repo-skills` (aliases: `/arc-repo-skills`, `/arc/repo-skills`):
-  recommend skills for confirmed languages and frameworks, install selected
-  skills, and record them in `.agents/artifacts/repo-skills.md`.
+- `/arc:repo-profile` (aliases: `/arc-repo-profile`, `/arc/repo-profile`,
+  `/repo-profile`): re-inspect the repository and update
+  `.agents/artifacts/repo-profile.md` only after explicit confirmation.
+- `/arc:repo-skills` (aliases: `/arc-repo-skills`, `/arc/repo-skills`,
+  `/repo-skills`): recommend skills for confirmed languages and frameworks,
+  install selected skills, and record them in
+  `.agents/artifacts/repo-skills.md`.
+- `/arc:search-skills <skill or list>` (aliases: `/arc-search-skills`,
+  `/arc/search-skills`, `/search-skills`): search for the requested skill or
+  list of skills, recommend matches, install selected skills, and record them
+  in `.agents/artifacts/repo-skills.md`.
 
 ## 🚀 Getting Started
 
@@ -75,6 +77,8 @@ prompts:
    tooling changes, or run `/arc:repo-profile` to refresh it with confirmation.
 5. Run `/arc:repo-skills` to review and install recommended agent skills for
    your confirmed stack.
+6. Run `/search-skills <skill or list>` to find and install skills for a
+   specific need.
 
 The lack of configured tooling in the template itself is intentional; add only
 what your project requires.

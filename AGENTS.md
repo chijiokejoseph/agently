@@ -55,14 +55,21 @@ Follow these rules for every task.
 - ARC means "Agent Run Command".
 - Recognize these equivalent flags in a user prompt as instructions to run the
   linked rule rather than literal task text:
-  - `/arc:repo-profile`, `/arc-repo-profile`, or `/arc/repo-profile`: re-inspect
-    the repository and update `.agents/artifacts/repo-profile.md` using
+  - `/arc:repo-profile`, `/arc-repo-profile`, `/arc/repo-profile`, or
+    `/repo-profile`: re-inspect the repository and update
+    `.agents/artifacts/repo-profile.md` using
     `.agents/rules/arc/repo-profile.md`.
-  - `/arc:repo-skills`, `/arc-repo-skills`, or `/arc/repo-skills`: recommend and
-    install skills using `.agents/rules/arc/repo-skills.md`, recording
+  - `/arc:repo-skills`, `/arc-repo-skills`, `/arc/repo-skills`, or
+    `/repo-skills`: recommend and install skills using
+    `.agents/rules/arc/repo-skills.md`, recording successfully installed skills
+    in `.agents/artifacts/repo-skills.md`.
+  - `/arc:search-skills`, `/arc-search-skills`, `/arc/search-skills`, or
+    `/search-skills`: search for requested skills and install selected
+    recommendations using `.agents/rules/arc/search-skills.md`, recording
     successfully installed skills in `.agents/artifacts/repo-skills.md`.
-- When both repo-profile and repo-skills flags appear in the same prompt, run
-  the repo-profile workflow first.
+- When profile and skill ARC flags appear in the same prompt, run the
+  repo-profile workflow first. When repo-skills and search-skills flags appear
+  together, run repo-skills first.
 - Flag workflows modify files only after explicit user confirmations or
   selections. Unrelated task work still follows **Planning and Approval**.
 
