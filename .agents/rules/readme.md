@@ -39,4 +39,4 @@ or updating them, or when the project structure or tech stack changes.
 - Review the README after editing to confirm its structure, links, commands,
   project layout, and tech stack match the repository.
 - Manually verify README files using the markdownlint VS Code extension
-  conventions described in `.agents/project-profile.md`.
+  conventions described in `.agents/artifacts/repo-profile.md`.

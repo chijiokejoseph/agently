@@ -13,8 +13,13 @@ configured by design; add the tools and structure that fit your project.
 ```text
 agently/
 ├── .agents/
-│   ├── project-profile.md
+│   ├── artifacts/
+│   │   ├── repo-profile.md
+│   │   └── repo-skills.md
 │   ├── rules/
+│   │   ├── arc/
+│   │   │   ├── repo-profile.md
+│   │   │   └── repo-skills.md
 │   │   ├── formatting.md
 │   │   └── readme.md
 │   └── skills/
@@ -25,9 +30,12 @@ agently/
 ```
 
 - `AGENTS.md`: planning, verification, and collaboration rules for AI agents.
-- `.agents/project-profile.md`: confirmed project structure, objective, and
-  verification conventions.
-- `.agents/rules/`: conditional formatting and README authoring rules.
+- `.agents/artifacts/repo-profile.md`: confirmed project structure, objective,
+  stack, tooling, and verification conventions.
+- `.agents/artifacts/repo-skills.md`: record of skills installed through ARC
+  commands.
+- `.agents/rules/`: conditional formatting, README authoring, and ARC command
+  rules.
 - `.agents/skills/`: optional agent skills, including the `hf-cli` skill.
 
 ## 🧰 Tech Stack
@@ -35,10 +43,25 @@ agently/
 - **Language and runtime:** Not configured by design.
 - **Package manager:** Not configured by design.
 - **Typing, linting, and formatting tools:** Not configured by design; add the
-  tools your project needs and record them in `.agents/project-profile.md`.
+  tools your project needs and record them in
+  `.agents/artifacts/repo-profile.md`.
 - **Agent guidance:** Markdown-based rules in `AGENTS.md` and
-  `.agents/rules/`.
+  `.agents/rules/`, including ARC command rules.
 - **Skills:** Agent Skills (`SKILL.md`), currently including `hf-cli`.
+  Successfully installed skills are recorded in
+  `.agents/artifacts/repo-skills.md`.
+
+## ⚙️ Agent Run Commands (ARC)
+
+ARC means "Agent Run Command". These equivalent flags are recognized in user
+prompts:
+
+- `/arc:repo-profile` (aliases: `/arc-repo-profile`, `/arc/repo-profile`):
+  re-inspect the repository and update `.agents/artifacts/repo-profile.md` only
+  after explicit confirmation.
+- `/arc:repo-skills` (aliases: `/arc-repo-skills`, `/arc/repo-skills`):
+  recommend skills for confirmed languages and frameworks, install selected
+  skills, and record them in `.agents/artifacts/repo-skills.md`.
 
 ## 🚀 Getting Started
 
@@ -48,8 +71,10 @@ agently/
 3. Run an AI agent from the repository root. On its first run in a repository
    without a confirmed profile, the agent inspects the repository and asks you
    to confirm or correct the project profile before starting work.
-4. Update `.agents/project-profile.md` when your project's structure or tooling
-   changes.
+4. Update `.agents/artifacts/repo-profile.md` when your project's structure or
+   tooling changes, or run `/arc:repo-profile` to refresh it with confirmation.
+5. Run `/arc:repo-skills` to review and install recommended agent skills for
+   your confirmed stack.
 
 The lack of configured tooling in the template itself is intentional; add only
 what your project requires.
@@ -61,7 +86,7 @@ these commands from the project root to install the template:
 
 ```bash
 git clone https://github.com/chijiokejoseph/agently.git
-rm -f agently/.agents/project-profile.md
+rm -rf agently/.agents/artifacts
 cp -r agently/.agents .
 cp -r agently/AGENTS.md .
 rm -rf agently

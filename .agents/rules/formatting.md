@@ -36,8 +36,8 @@ cells, and Python snippets embedded in other files).
 - If any rule conflicts with `ruff format`, follow `ruff format`.
 - Do not suppress Ruff formatting with `# fmt: off` or `# fmt: on`.
 - If Ruff is unavailable, use the Python formatter configured in
-  `.agents/project-profile.md` or another installed Python formatter supported
-  by the project.
+  `.agents/artifacts/repo-profile.md` or another installed Python formatter
+  supported by the project.
 - If no Python formatter is installed, format manually to match the surrounding
   code style and report that manual formatting was used.
 
@@ -62,7 +62,7 @@ cells, and Python snippets embedded in other files).
 cells, and Python snippets embedded in other files).
 
 - Run `pyrefly check <file>` when Pyrefly is configured in
-  `.agents/project-profile.md` or available in the project environment.
+  `.agents/artifacts/repo-profile.md` or available in the project environment.
 - If Pyrefly is not found, use the installed Python type checker configured for
   the project, or another installed Python type checker such as mypy or pyright.
 - If no Python type checker is installed, perform a manual type review and

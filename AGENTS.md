@@ -13,18 +13,26 @@ Follow these rules for every task.
 
 ## First-Run Project Discovery
 
-- On the first agent run in a repository, defined as when no confirmed project
-  profile exists at `.agents/project-profile.md`, inspect the repository before
-  starting the requested task.
+- On the first agent run in a repository, defined as when no confirmed repo
+  profile exists at `.agents/artifacts/repo-profile.md`, inspect the repository
+  before starting the requested task.
 - Automatically ascertain and record:
   - **Project structure:** key directories, source roots, configuration files,
     and entry points.
-  - **Package manager:** the tool used to install or sync dependencies, and its
-    command.
-  - **Main objective:** the project's purpose and primary language(s).
-  - **Typing tool:** the type checker and command, if configured.
-  - **Linting tool:** the linter and command, if configured.
-  - **Formatting tool:** the formatter and command, if configured.
+  - **Main objective:** the project's purpose and current status.
+  - **Languages:** primary languages, versions, and toolchains.
+  - **Frameworks:** framework names, versions, roles, and configuration paths.
+  - **Package managers:** one per ecosystem, including install, sync, and add
+    commands and lockfile paths.
+  - **Typing tools:** type checkers per language, with commands and
+    configuration paths.
+  - **Linting tools:** linters per language, with commands and configuration
+    paths.
+  - **Formatting tools:** formatters per language, with check and write
+    commands and configuration paths.
+  - **Testing, build, and task runners:** commands and configuration paths.
+  - **Other relevant tools:** CI, containers, migrations, code generation,
+    pre-commit, docs tooling, MCP setup, and similar tooling.
   - **Post-verification commands:** format check, lint, type check, tests, and
     any other project checks.
 - Mark any item that cannot be determined as `Not detected`; do not guess.
@@ -35,10 +43,28 @@ Follow these rules for every task.
 - Do not begin the requested task until the user confirms or corrects the
   profile.
 - After confirmation, write the finalized profile to
-  `.agents/project-profile.md` so subsequent runs reuse it without asking
-  again.
+  `.agents/artifacts/repo-profile.md` so subsequent runs reuse it without
+  asking again.
 - If the project's tooling or structure changes later, update the profile only
-  after confirming the change with the user.
+  after confirming the change with the user. Updates requested through an ARC
+  repo-profile command still follow the field-level confirmation rules in
+  `.agents/rules/arc/repo-profile.md`.
+
+## Agent Run Commands (ARC)
+
+- ARC means "Agent Run Command".
+- Recognize these equivalent flags in a user prompt as instructions to run the
+  linked rule rather than literal task text:
+  - `/arc:repo-profile`, `/arc-repo-profile`, or `/arc/repo-profile`: re-inspect
+    the repository and update `.agents/artifacts/repo-profile.md` using
+    `.agents/rules/arc/repo-profile.md`.
+  - `/arc:repo-skills`, `/arc-repo-skills`, or `/arc/repo-skills`: recommend and
+    install skills using `.agents/rules/arc/repo-skills.md`, recording
+    successfully installed skills in `.agents/artifacts/repo-skills.md`.
+- When both repo-profile and repo-skills flags appear in the same prompt, run
+  the repo-profile workflow first.
+- Flag workflows modify files only after explicit user confirmations or
+  selections. Unrelated task work still follows **Planning and Approval**.
 
 ## Rule Applicability and Tool Fallbacks
 
@@ -51,7 +77,7 @@ Follow these rules for every task.
 - Apply general rules to all edits, and apply a language-specific rule only when
   editing files or embedded content that match its stated scope.
 - When a rule requires a tool, select it in this order:
-  1. The tool and command recorded in `.agents/project-profile.md`.
+  1. The tool and command recorded in `.agents/artifacts/repo-profile.md`.
   2. A compatible tool installed in the project environment.
   3. Manual verification using the rule's fallback instructions.
 - If a language-specific section gives more specific fallback instructions,
@@ -90,8 +116,9 @@ Follow these rules for every task.
 
 - This project contains the project's source code, configuration, and
   documentation as it develops toward its stated goals.
-- The project's main objective and tooling are defined in the confirmed project
-  profile at `.agents/project-profile.md`.
+- The project's main objective, stack, and tooling are defined in the confirmed
+  repo profile at `.agents/artifacts/repo-profile.md`; successfully installed
+  skills are recorded in `.agents/artifacts/repo-skills.md`.
 - Use the project's existing tooling and conventions rather than introducing
   new languages, frameworks, or dependencies without approval.
 
