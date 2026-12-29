@@ -16,25 +16,38 @@ agently/
 │   ├── artifacts/
 │   │   ├── repo-profile.md
 │   │   └── repo-skills.md
-│   └── rules/
-│       ├── arc/
-│       │   ├── repo-profile.md
-│       │   ├── repo-skills.md
-│       │   └── search-skills.md
-│       ├── formatting.md
-│       └── readme.md
+│   ├── rules/
+│   │   └── arc/
+│   │       ├── arc.md
+│   │       ├── conflict.md
+│   │       ├── formatting.md
+│   │       ├── plan.md
+│   │       ├── readme.md
+│   │       ├── repo-profile.md
+│   │       ├── repo-readme.md
+│   │       ├── repo-skills.md
+│   │       ├── search-skills.md
+│   │       └── timer.md
+│   └── scripts/
+│       └── validate-arc.sh
+├── docs/
+│   └── agently.md
 ├── AGENTS.md
 ├── LICENSE
 └── README.md
 ```
 
-- `AGENTS.md`: planning, verification, and collaboration rules for AI agents.
+- `AGENTS.md`: thin root entry point with global rules and ARC loading
+  requirements.
 - `.agents/artifacts/repo-profile.md`: confirmed project structure, objective,
   stack, tooling, and verification conventions.
 - `.agents/artifacts/repo-skills.md`: record of skills installed through ARC
   skill commands.
-- `.agents/rules/`: conditional formatting, README authoring, and ARC command
-  rules.
+- `.agents/rules/arc/`: indexed ARC rules for planning, timing, conflicts,
+  formatting, README authoring, project profiles, and skill workflows.
+- `.agents/scripts/validate-arc.sh`: validates ARC rule structure and flag
+  invariants.
+- `docs/agently.md`: design notes and rationale for the ARC rule system.
 
 ## 🧰 Tech Stack
 
@@ -44,15 +57,40 @@ agently/
   tools your project needs and record them in
   `.agents/artifacts/repo-profile.md`.
 - **Agent guidance:** Markdown-based rules in `AGENTS.md` and
-  `.agents/rules/`, including ARC command rules.
+  `.agents/rules/arc/`, indexed by `.agents/rules/arc/arc.md`.
+- **ARC validation:** `bash .agents/scripts/validate-arc.sh` checks ARC rule
+  structure and flag invariants.
 - **Skills:** Optional Agent Skills (`SKILL.md`); successfully installed skills
   are recorded in `.agents/artifacts/repo-skills.md`.
 
 ## ⚙️ Agent Run Commands (ARC)
 
-ARC means "Agent Run Command". These equivalent flags are recognized in user
-prompts:
+ARC means "Agent Run Command". Rules live in `.agents/rules/arc/` and are
+indexed by `.agents/rules/arc/arc.md`. The agent loads rules by task tier
+instead of reading every workflow for every task:
 
+- **Always:** `arc.md`, `plan.md`, `timer.md`, and `conflict.md` (unless
+  explicitly ignored by `/noarc`; `conflict.md` is always active).
+- **Code edits:** `formatting.md` before editing code, notebooks, or code
+  blocks.
+- **On trigger or matching topic:** `repo-profile.md`, `repo-skills.md`,
+  `search-skills.md`, and `repo-readme.md`.
+- **Editing ARC rules:** `readme.md`.
+
+Canonical trigger flags use the `/arc` prefix, for example `/arc:repo-profile`,
+`/arc-repo-profile`, and `/arc/repo-profile`. Bare aliases such as
+`/repo-profile` are best-effort convenience forms and yield to conflicts with
+other skills under `conflict.md`.
+
+Suppression flags require the `/noarc` prefix: `/noarc/<name>` ignores one rule
+file, while `/noarc`, `/noarc/all`, `/noarc:all`, and `/noarc-all` ignore all
+ARC rules except the always-active `conflict.md`. Separator variants such as
+`/noarc:plan` and `/noarc-plan` are also accepted.
+
+Key commands:
+
+- `/arc` (aliases: `/arc:all`, `/arc/all`, `/arc-all`, `/all`): load all
+  non-ignored ARC rules.
 - `/arc:repo-profile` (aliases: `/arc-repo-profile`, `/arc/repo-profile`,
   `/repo-profile`): re-inspect the repository and update
   `.agents/artifacts/repo-profile.md` only after explicit confirmation.
@@ -61,9 +99,32 @@ prompts:
   install selected skills, and record them in
   `.agents/artifacts/repo-skills.md`.
 - `/arc:search-skills <skill or list>` (aliases: `/arc-search-skills`,
-  `/arc/search-skills`, `/search-skills`): search for the requested skill or
-  list of skills, recommend matches, install selected skills, and record them
-  in `.agents/artifacts/repo-skills.md`.
+  `/arc/search-skills`, `/search-skills`): search for requested skills,
+  recommend matches, install selected skills, and record them in
+  `.agents/artifacts/repo-skills.md`.
+
+## 🧠 Design Decisions
+
+The template keeps agent instructions small, explicit, and maintainable:
+
+- **Single index, thin root:** `AGENTS.md` keeps global rules and points to
+  `.agents/rules/arc/arc.md`; detailed ARC rules are not duplicated there.
+- **Tiered context loading:** core rules load for every task, formatting loads
+  for code edits, and workflow rules load only on trigger or matching topic.
+- **Explicit flag system:** `/arc` flags are canonical, bare aliases are
+  best-effort convenience forms, and suppression requires the `/noarc` prefix.
+- **Conflict safety:** `conflict.md` compares both flag names and instructions,
+  defaults to the competing skill or rule, asks for confirmation, and cannot be
+  disabled by `/noarc` flags.
+- **Operational timer:** `timer.md` ties time estimates to command timeouts so
+  overrunning agent commands are stopped rather than left running.
+- **Approval-first workflows:** planning and repository/skill update workflows
+  require user confirmation before changing files.
+- **Automated invariant checks:** `.agents/scripts/validate-arc.sh` verifies
+  that rule files, index entries, trigger flags, and ignore flags stay in sync.
+
+See [`docs/agently.md`](docs/agently.md) for the full reasoning and decision
+history.
 
 ## 🚀 Getting Started
 
@@ -77,8 +138,9 @@ prompts:
    tooling changes, or run `/arc:repo-profile` to refresh it with confirmation.
 5. Run `/arc:repo-skills` to review and install recommended agent skills for
    your confirmed stack.
-6. Run `/search-skills <skill or list>` to find and install skills for a
+6. Run `/arc:search-skills <skill or list>` to find and install skills for a
    specific need.
+7. Run `bash .agents/scripts/validate-arc.sh` after changing ARC rule files.
 
 The lack of configured tooling in the template itself is intentional; add only
 what your project requires.
@@ -116,8 +178,9 @@ current project.
 
 1. Clone the repository into a temporary directory outside this project, then
    inspect the current project's `.agents/` directory and `AGENTS.md`.
-2. Install the template's `.agents/rules/` files under `.agents/rules/` and
-   install `AGENTS.md` at the project root.
+2. Install the template's `.agents/rules/` files under `.agents/rules/`, the
+   validation script at `.agents/scripts/validate-arc.sh`, and `AGENTS.md` at
+   the project root.
 3. Do not copy the template's `.agents/artifacts/` directory. Preserve any
    existing `.agents/artifacts/` and `.agents/skills/` files in this project.
 4. If `.agents/rules/` or `AGENTS.md` already exists, merge the template files
@@ -136,5 +199,6 @@ current project.
 ## 🤝 Contributing
 
 Read `AGENTS.md` before making changes, and follow the relevant rules in
-`.agents/rules/`. All contributors and agents should follow the planning,
-verification, and scoped-change rules.
+`.agents/rules/arc/`. All contributors and agents should follow the planning,
+verification, and scoped-change rules. Run
+`bash .agents/scripts/validate-arc.sh` after editing ARC rules.
