@@ -145,7 +145,7 @@ history.
 The lack of configured tooling in the template itself is intentional; add only
 what your project requires.
 
-## 📥 Installing into an Existing Project
+## 📥 Installing into a New/Existing Project
 
 If your project does not already contain `.agents/rules` or `AGENTS.md`, run
 these commands from the project root to install the template:
